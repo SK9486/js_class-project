@@ -1,9 +1,37 @@
-class Media {}
+class Media {
+  constructor(title) {
+    this._title = title;
+    this._isCheckedOut = false;
+    this._rating = [];
+  }
+  get title() {
+    return this._title;
+  }
+  get isCheckedOut() {
+    return this._isCheckedOut;
+  }
+  get rating() {
+    return this._rating;
+  }
+  getAverageRating() {
+    return this._rating.reduce((acc, ra) => acc + ra, 0) / this._rating.length;
+  }
+  toggleCheckOutStatus() {
+    this._isCheckedOut = !this._isCheckedOut;
+  }
+  addRating(rate) {
+    if (rate instanceof "number") {
+      this._rating.push(rate);
+    } else {
+      console.error("Invalid input provided");
+    }
+  }
+}
 
 class Book extends Media {
   constructor(auth, title, page) {
+    super(title);
     this._author = auth;
-    this._title = title;
     this._pages = page;
     this._isCheckedOut = false;
     this._rating = [];
@@ -23,25 +51,13 @@ class Book extends Media {
   get rating() {
     return this._rating;
   }
-  getAverageRating() {
-    return this._rating.reduce((acc, ra) => acc + ra, 0) / this._rating.length;
-  }
-  toggleCheckOutStatus() {
-    this._isCheckedOut = !this._isCheckedOut;
-  }
-  addRating(rate) {
-    if (rate instanceof "number") {
-      this._rating.push(rate);
-    } else {
-      console.error("Invalid input provided");
-    }
-  }
 }
 
 class Movie extends Media {
   constructor(dir, title, run) {
+    super(title);
     this._director = dir;
-    this._title = title;
+    this._runTime = run;
     this._isCheckedOut = false;
     this._rating = [];
   }
@@ -57,25 +73,12 @@ class Movie extends Media {
   get rating() {
     return this._rating;
   }
-  getAverageRating() {
-    return this._rating.reduce((acc, ra) => acc + ra, 0) / this._rating.length;
-  }
-  toggleCheckOutStatus() {
-    this._isCheckedOut = !this._isCheckedOut;
-  }
-  addRating(rate) {
-    if (rate instanceof "number") {
-      this._rating.push(rate);
-    } else {
-      console.error("Invalid input provided");
-    }
-  }
 }
 
 class CD extends Media {
   constructor(art, title) {
+    super(title);
     this._artist = art;
-    this._title = title;
     this._isCheckedOut = false;
     this._rating = [];
     this._songs = [];
@@ -94,18 +97,5 @@ class CD extends Media {
   }
   get songs() {
     return this._songs;
-  }
-  getAverageRating() {
-    return this._rating.reduce((acc, ra) => acc + ra, 0) / this._rating.length;
-  }
-  toggleCheckOutStatus() {
-    this._isCheckedOut = !this._isCheckedOut;
-  }
-  addRating(rate) {
-    if (rate instanceof "number") {
-      this._rating.push(rate);
-    } else {
-      console.error("Invalid input provided");
-    }
   }
 }

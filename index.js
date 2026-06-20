@@ -80,4 +80,32 @@ class CD extends Media {
     this._rating = [];
     this._songs = [];
   }
+  get artist() {
+    this._artist;
+  }
+  get title() {
+    return this._title;
+  }
+  get isCheckedOut() {
+    return this._isCheckedOut;
+  }
+  get rating() {
+    return this._rating;
+  }
+  get songs() {
+    return this._songs;
+  }
+  getAverageRating() {
+    return this._rating.reduce((acc, ra) => acc + ra, 0) / this._rating.length;
+  }
+  toggleCheckOutStatus() {
+    this._isCheckedOut = !this._isCheckedOut;
+  }
+  addRating(rate) {
+    if (rate instanceof "number") {
+      this._rating.push(rate);
+    } else {
+      console.error("Invalid input provided");
+    }
+  }
 }
